@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Translasi Fungsi Kuadrat</title>
+
+  <script src="https://www.desmos.com/api/v1.11/calculator.js?apiKey=desmos"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #c9f4ff, #ffe1f0);
+      color: #263238;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+    }
+
+    header p {
+      font-size: 17px;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1100px;
+      margin: 0 auto 30px;
+      background: white;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+    }
+
+    #calculator {
+      width: 100%;
+      height: 560px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #dceff5;
+    }
+
+    .rumus-box {
+      margin-top: 18px;
+      padding: 16px;
+      text-align: center;
+      background: #eefaff;
+      border-radius: 16px;
+      font-size: 20px;
+    }
+
+    #rumusText {
+      font-weight: bold;
+      color: #0077aa;
+    }
+
+    .note {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 15px;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Media Interaktif Translasi Fungsi Kuadrat</h1>
+    <p>Geser slider <b>a</b> dan <b>b</b> untuk melihat perubahan grafik dan rumus.</p>
+  </header>
+
+  <div class="container">
+    <div id="calculator"></div>
+
+    <div class="rumus-box">
+      Rumus sekarang:
+      <span id="rumusText">f(x) = (x + 0)² + 0</span>
+    </div>
+
+    <div class="note">
+      Grafik hijau: y = x² | Grafik merah: f(x) = (x + a)² + b
+    </div>
+  </div>
+
+  <script>
+    const elt = document.getElementById("calculator");
+
+    const calculator = Desmos.GraphingCalculator(elt, {
+      keypad: true,
+      expressions: true,
+      settingsMenu: false
+    });
+
+    calculator.setExpressions([
+      {
+        id: "a",
+        latex: "a=0",
+        sliderBounds: {
+          min: -10,
+          max: 10,
+          step: 1
+        }
+      },
+      {
+        id: "b",
+        latex: "b=0",
+        sliderBounds: {
+          min: -10,
+          max: 10,
+          step: 1
+        }
+      },
+      {
+        id: "awal",
+        latex: "y=x^2",
+        color: Desmos.Colors.GREEN
+      },
+      {
+        id: "translasi",
+        latex: "f(x)=(x+a)^2+b",
+        color: Desmos.Colors.RED
+      }
+    ]);
+
+    calculator.setMathBounds({
+      left: -8,
+      right: 8,
+      bottom: -8,
+      top: 8
+    });
+
+    calculator.observeEvent("change", function () {
+      const state = calculator.getState();
+      const expressions = state.expressions.list;
+
+      let nilaiA = 0;
+      let nilaiB = 0;
+
+      expressions.forEach(function(exp) {
+        if (exp.id === "a") {
+          nilaiA = exp.latex.replace("a=", "");
+        }
+
+        if (exp.id === "b") {
+          nilaiB = exp.latex.replace("b=", "");
+        }
+      });
+
+      document.getElementById("rumusText").innerHTML =
+        "f(x) = (x + " + nilaiA + ")² + " + nilaiB;
+    });
+  </script>
+</body>
+</html>
